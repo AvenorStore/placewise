@@ -1,0 +1,9 @@
+.map {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  min-width: 0;
+  object-fit: contain;
+  user-select: none;
+  width: 100%;
+}

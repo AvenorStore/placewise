@@ -1,0 +1,37 @@
+.footer {
+  align-items: center;
+  background: #23382e;
+  color: #fff8ec;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 28px clamp(18px, 4vw, 56px);
+}
+
+.footer div {
+  display: grid;
+  gap: 5px;
+}
+
+.footer strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.footer span,
+.footer a {
+  color: rgba(255, 248, 236, 0.78);
+  font-size: 14px;
+}
+
+.footer a:hover {
+  color: #fff8ec;
+}
+
+@media (max-width: 640px) {
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,860 @@
+.widgetShell {
+  background: var(--vb-background);
+  color: var(--vb-text);
+  font-family: var(--vb-font-body), Inter, ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+  padding: clamp(14px, 2vw, 28px);
+}
+
+.widgetHeader {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  margin: 0 auto 18px;
+  max-width: 1480px;
+}
+
+.brandMark {
+  align-items: center;
+  background: color-mix(in srgb, var(--vb-primary) 12%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--vb-primary) 22%, #d8e0df);
+  border-radius: var(--vb-border-radius);
+  display: flex;
+  height: 48px;
+  justify-content: center;
+  overflow: hidden;
+  width: 48px;
+}
+
+.brandMark img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.brandMark span {
+  color: var(--vb-primary);
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.widgetHeader span,
+.kicker,
+.quickGrid span,
+.selectionCard span,
+.formPanel label span {
+  color: color-mix(in srgb, var(--vb-secondary) 72%, #697586);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.widgetHeader h1,
+.controlPanel h2,
+.formPanel h2 {
+  color: var(--vb-secondary);
+  font-family: var(--vb-font-heading), Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.widgetHeader h1 {
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1.1;
+}
+
+.widgetHeader p {
+  color: color-mix(in srgb, var(--vb-text) 68%, #7a8491);
+  display: none;
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 3px 0 0;
+}
+
+.bookingGrid {
+  align-items: stretch;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(260px, 0.35fr) minmax(520px, 1fr) minmax(290px, 0.38fr);
+  margin: 0 auto;
+  max-width: 1480px;
+}
+
+.controlPanel,
+.floorplanPanel,
+.formPanel {
+  background: #ffffff;
+  border: 1px solid rgba(16, 32, 51, 0.1);
+  border-radius: var(--vb-border-radius);
+  box-shadow: 0 18px 50px rgba(16, 32, 51, 0.08);
+  min-width: 0;
+}
+
+.controlPanel,
+.formPanel {
+  align-content: start;
+  display: grid;
+  gap: 16px;
+  padding: clamp(18px, 2vw, 24px);
+}
+
+.controlPanel h2,
+.formPanel h2 {
+  font-size: clamp(24px, 2.2vw, 36px);
+  line-height: 1.08;
+}
+
+.quickGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.quickGrid label,
+.formPanel label {
+  display: grid;
+  gap: 7px;
+}
+
+.quickGrid input,
+.quickGrid select,
+.formPanel input,
+.formPanel textarea {
+  background: #fbfcfd;
+  border: 1px solid rgba(16, 32, 51, 0.14);
+  border-radius: max(6px, calc(var(--vb-border-radius) - 2px));
+  color: var(--vb-text);
+  font: inherit;
+  min-height: 46px;
+  outline: none;
+  padding: 11px 12px;
+  width: 100%;
+}
+
+.formPanel textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.quickGrid input:focus,
+.quickGrid select:focus,
+.formPanel input:focus,
+.formPanel textarea:focus {
+  border-color: var(--vb-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--vb-primary) 16%, transparent);
+}
+
+.quickGrid input[aria-invalid="true"],
+.quickGrid select[aria-invalid="true"],
+.formPanel input[aria-invalid="true"] {
+  border-color: #b84f46;
+}
+
+.selectionCard,
+.confirmation {
+  background: color-mix(in srgb, var(--vb-primary) 8%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--vb-primary) 18%, #e6ebed);
+  border-radius: max(6px, calc(var(--vb-border-radius) - 1px));
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+}
+
+.selectionCard strong,
+.confirmation strong {
+  color: var(--vb-secondary);
+  font-size: 20px;
+}
+
+.selectionCard small,
+.confirmation span {
+  color: color-mix(in srgb, var(--vb-text) 68%, #7a8491);
+  line-height: 1.4;
+}
+
+.mobileLegend,
+.mobileNoticeSlot,
+.mobileSelectionCard {
+  display: none;
+}
+
+.notice,
+.error {
+  border-radius: max(6px, calc(var(--vb-border-radius) - 1px));
+  line-height: 1.45;
+  margin: 0;
+  padding: 12px;
+}
+
+.notice {
+  background: rgba(16, 32, 51, 0.05);
+  border: 1px solid rgba(16, 32, 51, 0.1);
+  color: color-mix(in srgb, var(--vb-text) 74%, #667085);
+}
+
+.error,
+.formPanel em {
+  color: #9f3f37;
+}
+
+.error {
+  background: rgba(184, 79, 70, 0.08);
+  border: 1px solid rgba(184, 79, 70, 0.18);
+}
+
+.formPanel em {
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.floorplanPanel {
+  padding: clamp(10px, 1.2vw, 16px);
+}
+
+.floorplanCanvas {
+  background: #edf2ef;
+  border-radius: max(6px, calc(var(--vb-border-radius) - 2px));
+  min-height: 340px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.floorplanCanvas img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.expandMapButton {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(16, 32, 51, 0.12);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(16, 32, 51, 0.16);
+  display: flex;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 40px;
+  z-index: 4;
+}
+
+.expandMapButton span {
+  border: 2px solid var(--vb-primary);
+  border-radius: 4px;
+  height: 16px;
+  position: relative;
+  width: 16px;
+}
+
+.expandMapButton span::before,
+.expandMapButton span::after {
+  background: var(--vb-primary);
+  content: "";
+  position: absolute;
+}
+
+.expandMapButton span::before {
+  height: 2px;
+  left: 3px;
+  right: 3px;
+  top: 5px;
+}
+
+.expandMapButton span::after {
+  bottom: 3px;
+  left: 5px;
+  top: 3px;
+  width: 2px;
+}
+
+.markerLayer {
+  inset: 0;
+  position: absolute;
+}
+
+.marker {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--vb-primary) 42%, #ffffff);
+  border-radius: 999px;
+  box-shadow: 0 10px 22px rgba(16, 32, 51, 0.2);
+  color: var(--vb-secondary);
+  display: flex;
+  font-size: 13px;
+  font-weight: 950;
+  height: 34px;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  position: absolute;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
+  width: 34px;
+}
+
+.marker span {
+  display: block;
+  line-height: 1;
+}
+
+.marker:hover,
+.marker:focus-visible {
+  border-color: var(--vb-accent);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--vb-accent) 20%, transparent),
+    0 16px 30px rgba(16, 32, 51, 0.22);
+}
+
+.markerSelected {
+  background: var(--vb-primary);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.markerUnavailable {
+  background: #eef1f2;
+  border-color: rgba(16, 32, 51, 0.12);
+  box-shadow: 0 6px 12px rgba(16, 32, 51, 0.1);
+  color: rgba(16, 32, 51, 0.42);
+  cursor: not-allowed;
+}
+
+.submitButton {
+  background: var(--vb-primary);
+  border: 0;
+  border-radius: max(6px, calc(var(--vb-border-radius) - 1px));
+  box-shadow: 0 16px 28px color-mix(in srgb, var(--vb-primary) 22%, transparent);
+  color: #ffffff;
+  font-weight: 900;
+  min-height: 52px;
+  padding: 12px 16px;
+  transition:
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  box-shadow: 0 18px 34px color-mix(in srgb, var(--vb-primary) 28%, transparent);
+  transform: translateY(-1px);
+}
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+.mapOverlay {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(15, 81, 50, 0.08), transparent 28rem),
+    #f8faf9;
+  color: var(--vb-text);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  inset: 0;
+  position: fixed;
+  z-index: 2000;
+}
+
+.mapOverlayHeader,
+.mapOverlayFooter {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(16, 32, 51, 0.1);
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  padding: 14px clamp(16px, 3vw, 28px);
+}
+
+.mapOverlayHeader {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+}
+
+.mapOverlayFooter {
+  border-top-style: solid;
+  border-top-width: 1px;
+}
+
+.mapOverlayHeader div,
+.mapOverlayFooter div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mapOverlayHeader span,
+.mapOverlayFooter span {
+  color: color-mix(in srgb, var(--vb-secondary) 72%, #697586);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.mapOverlayHeader strong,
+.mapOverlayFooter strong {
+  color: var(--vb-secondary);
+  font-size: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mapOverlayHeader button,
+.mapOverlayFooter button {
+  border-radius: 999px;
+  font-weight: 900;
+  min-height: 42px;
+  padding: 0 16px;
+}
+
+.mapOverlayHeader button {
+  background: #eef1f2;
+  border: 0;
+  color: #64748b;
+  font-size: 20px;
+  height: 42px;
+  padding: 0;
+  width: 42px;
+}
+
+.mapOverlayFooter button {
+  background: var(--vb-primary);
+  border: 0;
+  color: #ffffff;
+}
+
+.mapOverlayBody {
+  align-items: center;
+  display: grid;
+  justify-items: center;
+  min-height: 0;
+  overflow: auto;
+  padding: 18px;
+}
+
+.mapPanStage {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.expandedFloorplanCanvas {
+  box-shadow: 0 30px 80px rgba(16, 32, 51, 0.18);
+  max-height: calc(100dvh - 168px);
+  max-width: min(1180px, calc(100vw - 36px));
+  min-height: auto;
+  width: min(1180px, calc(100vw - 36px));
+}
+
+.expandedFloorplanCanvas .marker {
+  height: 40px;
+  width: 40px;
+}
+
+@media (max-width: 1180px) {
+  .bookingGrid {
+    grid-template-columns: minmax(260px, 0.4fr) minmax(0, 1fr);
+  }
+
+  .formPanel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 780px) {
+  .widgetShell {
+    background:
+      linear-gradient(180deg, #ffffff 0%, #f6f7f5 100%),
+      var(--vb-background);
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  .widgetHeader {
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    padding-top: 4px;
+    position: relative;
+    text-align: center;
+  }
+
+  .brandMark {
+    border-radius: 999px;
+    height: 34px;
+    width: 34px;
+  }
+
+  .brandMark span {
+    font-size: 15px;
+  }
+
+  .widgetHeader > div:last-child {
+    display: grid;
+    justify-items: center;
+  }
+
+  .widgetHeader span {
+    display: none;
+  }
+
+  .widgetHeader h1 {
+    font-size: 28px;
+  }
+
+  .widgetHeader p {
+    display: block;
+  }
+
+  .bookingGrid {
+    gap: 14px;
+    grid-template-columns: 1fr;
+    margin: 0;
+    max-width: none;
+  }
+
+  .controlPanel {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    gap: 0;
+    order: 1;
+    padding: 0;
+  }
+
+  .controlPanel > .kicker,
+  .controlPanel h2,
+  .controlPanel > .selectionCard,
+  .controlPanel > .notice,
+  .controlPanel > .error {
+    display: none;
+  }
+
+  .quickGrid {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .quickGrid label {
+    min-width: 0;
+    position: relative;
+  }
+
+  .quickGrid span {
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+
+  .quickGrid input,
+  .quickGrid select {
+    background: #ffffff;
+    border: 1px solid rgba(16, 32, 51, 0.12);
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(16, 32, 51, 0.04);
+    color: #172338;
+    font-size: 14px;
+    font-weight: 850;
+    min-height: 42px;
+    overflow: hidden;
+    padding: 0 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobileNoticeSlot {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .mobileNoticeSlot:empty {
+    display: none;
+  }
+
+  .floorplanPanel {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    display: grid;
+    gap: 12px;
+    order: 2;
+    padding: 0;
+  }
+
+  .floorplanCanvas {
+    background: #172016;
+    border: 1px solid rgba(16, 32, 51, 0.12);
+    border-radius: 12px;
+    box-shadow: 0 18px 44px rgba(16, 32, 51, 0.14);
+    min-height: auto;
+  }
+
+  .expandMapButton {
+    height: 36px;
+    right: 10px;
+    top: 10px;
+    width: 36px;
+  }
+
+  .floorplanCanvas img {
+    object-fit: cover;
+  }
+
+  .marker {
+    background: rgba(15, 16, 14, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.28),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 12px;
+    height: 30px;
+    width: 30px;
+  }
+
+  .markerSelected {
+    background: var(--vb-primary);
+    box-shadow:
+      0 0 0 5px color-mix(in srgb, var(--vb-primary) 22%, transparent),
+      0 12px 24px rgba(0, 0, 0, 0.24);
+  }
+
+  .markerUnavailable {
+    background: rgba(215, 218, 220, 0.82);
+    color: rgba(16, 32, 51, 0.52);
+  }
+
+  .mobileLegend {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    justify-content: center;
+    padding: 2px 2px 0;
+  }
+
+  .mobileLegend span {
+    align-items: center;
+    color: #6b7280;
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 750;
+    gap: 7px;
+    line-height: 1.2;
+  }
+
+  .mobileLegend i {
+    border-radius: 999px;
+    display: block;
+    height: 8px;
+    width: 8px;
+  }
+
+  .unavailableLegendDot {
+    background: #9ca3af !important;
+  }
+
+  .mobileSelectionCard {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(16, 32, 51, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 18px 42px rgba(16, 32, 51, 0.12);
+    display: grid;
+    gap: 10px;
+    margin-top: 2px;
+    padding: 18px 16px 16px;
+    position: relative;
+  }
+
+  .mobileSelectionCard strong {
+    color: var(--vb-secondary);
+    font-family: var(--vb-font-heading), Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 28px;
+    letter-spacing: 0;
+    line-height: 1.08;
+    padding-right: 34px;
+  }
+
+  .mobileSelectionCard dl {
+    color: #334155;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+    margin: 0;
+  }
+
+  .mobileSelectionCard div {
+    align-items: center;
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .mobileSelectionCard dt {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .mobileSelectionCard dd {
+    font-size: 14px;
+    font-weight: 850;
+    margin: 0;
+  }
+
+  .mobileSelectionCard p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .mobileCloseButton {
+    align-items: center;
+    background: #f1f3f4;
+    border: 0;
+    border-radius: 999px;
+    color: #64748b;
+    display: flex;
+    font-size: 18px;
+    height: 34px;
+    justify-content: center;
+    padding: 0;
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    width: 34px;
+  }
+
+  .mobileContinueButton {
+    align-items: center;
+    background: var(--vb-primary);
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 16px 30px color-mix(in srgb, var(--vb-primary) 24%, transparent);
+    color: #ffffff;
+    display: inline-flex;
+    font-size: 16px;
+    font-weight: 900;
+    gap: 14px;
+    justify-content: center;
+    min-height: 58px;
+    padding: 0 18px;
+    width: 100%;
+  }
+
+  .formPanel {
+    border-radius: 16px;
+    display: none;
+    order: 3;
+    padding: 18px 16px;
+  }
+
+  .formPanelMobileOpen {
+    display: grid;
+  }
+
+  .formPanel h2 {
+    font-size: 28px;
+  }
+
+  .formPanel input,
+  .formPanel textarea {
+    border-radius: 12px;
+  }
+
+  .submitButton {
+    border-radius: 10px;
+    min-height: 56px;
+  }
+
+  .mapOverlay {
+    background: #0d1412;
+    grid-template-rows: 64px minmax(0, 1fr) 74px;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .mapOverlayHeader,
+  .mapOverlayFooter {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 10px 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .mapOverlayHeader {
+    min-height: 64px;
+  }
+
+  .mapOverlayFooter {
+    min-height: 74px;
+  }
+
+  .mapOverlayHeader strong,
+  .mapOverlayFooter strong {
+    font-size: 16px;
+    max-width: 210px;
+  }
+
+  .mapOverlayFooter button {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+
+  .mapOverlayBody {
+    align-items: center;
+    background: #0d1412;
+    justify-items: center;
+    overscroll-behavior: contain;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .mapPanStage {
+    height: calc(100dvh - 138px);
+    min-height: calc(100dvh - 138px);
+    min-width: 100vw;
+    overflow: hidden;
+    place-items: center;
+    width: 100vw;
+  }
+
+  .expandedFloorplanCanvas {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    height: var(--vb-rotated-map-short, min(100vw, calc(56.25dvh - 78px)));
+    max-height: none;
+    max-width: none;
+    min-height: 0;
+    transform: rotate(90deg);
+    transform-origin: center;
+    width: var(--vb-rotated-map-long, min(calc(100dvh - 138px), 177.7vw));
+  }
+
+  .expandedFloorplanCanvas .marker {
+    font-size: 13px;
+    height: 34px;
+    width: 34px;
+  }
+
+  .expandedFloorplanCanvas .marker span {
+    transform: rotate(-90deg);
+  }
+}

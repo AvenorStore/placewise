@@ -1,0 +1,21 @@
+.stateShell {
+  align-content: center;
+  background: #f6f8f8;
+  color: #102033;
+  display: grid;
+  justify-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+}
+
+.stateShell h1 {
+  color: #17324d;
+  font-size: clamp(28px, 4vw, 44px);
+  margin: 0 0 10px;
+}
+
+.stateShell p {
+  color: #536173;
+  margin: 0;
+}

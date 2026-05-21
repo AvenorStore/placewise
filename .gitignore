@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+
+Pictures/
+scratch/
+.codex-*
+temp_old.tsx
+
+*.log
+prettier_err.txt
+prettier_out.txt

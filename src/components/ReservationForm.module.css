@@ -1,0 +1,139 @@
+.form {
+  background: #fff8ec;
+  border: 1px solid rgba(122, 84, 51, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 22px 55px rgba(84, 58, 36, 0.12);
+  display: grid;
+  gap: 16px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 22px;
+}
+
+.formHeader {
+  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formHeader span {
+  color: #a85437;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.formHeader strong {
+  color: #23382e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field span {
+  color: #45392d;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.field input,
+.field textarea {
+  background: #fffdf7;
+  border: 1px solid rgba(122, 84, 51, 0.22);
+  border-radius: 8px;
+  color: #2d261f;
+  outline: none;
+  padding: 12px 13px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+  width: 100%;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  background: #fff;
+  border-color: #294f3d;
+  box-shadow: 0 0 0 4px rgba(41, 79, 61, 0.12);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: #a85437;
+  box-shadow: 0 0 0 4px rgba(168, 84, 55, 0.12);
+}
+
+.field em {
+  color: #9b3f27;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.twoColumn,
+.threeColumn {
+  display: grid;
+  gap: 12px;
+}
+
+.twoColumn {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.threeColumn {
+  grid-template-columns: 1fr 0.82fr 0.78fr;
+}
+
+.submitButton {
+  background: #294f3d;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 16px 30px rgba(41, 79, 61, 0.22);
+  color: #fff8ec;
+  font-weight: 900;
+  min-height: 52px;
+  padding: 14px 18px;
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+  width: 100%;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #a85437;
+  box-shadow: 0 18px 34px rgba(168, 84, 55, 0.24);
+  transform: translateY(-1px);
+}
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.success {
+  background: rgba(41, 79, 61, 0.1);
+  border: 1px solid rgba(41, 79, 61, 0.18);
+  border-radius: 8px;
+  color: #294f3d;
+  line-height: 1.5;
+  margin: 0;
+  padding: 12px 14px;
+}
+
+@media (max-width: 720px) {
+  .twoColumn,
+  .threeColumn {
+    grid-template-columns: 1fr;
+  }
+}

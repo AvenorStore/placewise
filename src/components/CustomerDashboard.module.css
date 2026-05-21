@@ -1,0 +1,2975 @@
+/* ==========================================================================
+   Placewise Premium Brand Dashboard Stylesheet
+   ========================================================================== */
+
+.portalShell {
+  background: #fbfbf9;
+  color: #1a3425;
+  display: grid;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.loadingShell {
+  align-items: center;
+  background: #fbfbf9;
+  color: #1a3425;
+  display: flex;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Sidebar Navigation Panel
+   ========================================================================== */
+
+.sidebar {
+  background: #ffffff;
+  border-right: 1px solid #eaedf1;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-height: 100vh;
+  padding: 30px 20px 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.logoBlock {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  margin-bottom: 28px;
+  overflow: hidden;
+  padding-left: 6px;
+  width: 184px;
+}
+
+.logoBlock img {
+  display: block;
+  height: auto;
+  margin-left: -106px;
+  margin-top: -18px;
+  width: 380px;
+}
+
+.navigation {
+  align-content: start;
+  display: grid;
+  gap: 4px;
+}
+
+.navigation button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: #4d5451;
+  display: flex;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navigation button svg {
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+}
+
+.navigation button:hover {
+  background: #f0f3f1;
+  color: #1d523b;
+}
+
+.navigation button:hover svg {
+  opacity: 1;
+}
+
+.navigation .navActive {
+  background: #1d523b;
+  box-shadow: 0 6px 16px rgba(29, 82, 59, 0.15);
+  color: #ffffff !important;
+}
+
+.navigation .navActive svg {
+  opacity: 1;
+}
+
+/* Tip Card (Bottom Sidebar) */
+.tipCard {
+  background: #f0f7f4;
+  border: 1px solid #d4ece0;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tipTitle {
+  display: flex;
+  align-items: center;
+  color: #1d523b;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.tipTitle strong {
+  font-weight: 700;
+}
+
+.tipCard span {
+  color: #4d6054;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.tipLink {
+  background: transparent;
+  border: none;
+  color: #1d523b;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.tipLink:hover {
+  text-decoration: underline;
+}
+
+/* Hilfe & Support Button */
+.supportButton {
+  align-items: center;
+  background: transparent;
+  border: 1px solid #dcdfe3;
+  border-radius: 8px;
+  color: #4d5451;
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.supportButton:hover {
+  border-color: #1d523b;
+  color: #1d523b;
+  background: #fbfbf9;
+}
+
+.portalMain {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* ==========================================================================
+   Topbar Header Panel
+   ========================================================================== */
+
+.topbar {
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 1px solid #eaedf1;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 0 30px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.customerSelectorWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.chevronIcon {
+  position: absolute;
+  right: 12px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.customerSelect {
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 6px;
+  color: #1a3425;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 38px;
+  outline: none;
+  padding: 0 34px 0 16px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: all 0.2s ease;
+  min-width: 220px;
+}
+
+.customerSelect:hover {
+  border-color: #1d523b;
+}
+
+.topbarActions {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+}
+
+.savedStatus {
+  display: flex;
+  align-items: center;
+  color: #1a3425;
+  font-size: 13px;
+  font-weight: 550;
+  gap: 6px;
+}
+
+.checkIcon {
+  color: #1d523b;
+}
+
+.previewButton {
+  align-items: center;
+  background: transparent;
+  border: 1.5px solid #1d523b;
+  border-radius: 8px;
+  color: #1d523b;
+  display: inline-flex;
+  font-size: 13.5px;
+  font-weight: 650;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.previewButton:hover:not(:disabled) {
+  background: #f0f7f4;
+}
+
+.userBadge {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  border-left: 1px solid #eaedf1;
+  padding-left: 16px;
+}
+
+.avatarCircle {
+  align-items: center;
+  background: #1d523b;
+  border-radius: 50%;
+  color: #ffffff;
+  display: flex;
+  font-size: 13px;
+  font-weight: 700;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.userTextInfo {
+  display: grid;
+  gap: 1px;
+}
+
+.userTextInfo strong {
+  color: #1a3425;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.userTextInfo small {
+  color: #64748b;
+  font-size: 11.5px;
+}
+
+.logoutIconButton {
+  background: transparent;
+  border: none;
+  color: #8a94a6;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 4px;
+  margin-left: 4px;
+  transition: all 0.2s ease;
+}
+
+.logoutIconButton:hover {
+  color: #dc3545;
+  background: #fff5f5;
+}
+
+.contentArea {
+  padding: 30px;
+  flex: 1;
+}
+
+/* ==========================================================================
+   Page Grid Layout
+   ========================================================================== */
+
+.pageGrid,
+.floorplanLayout {
+  align-items: start;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.cockpitLayout {
+  align-items: start;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+.cockpitMain {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.mainStack,
+.sideStack {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.heroPanel,
+.sectionHeader,
+.sectionTitle {
+  align-items: center;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  align-items: start;
+  display: grid;
+}
+
+.heroPanel {
+  background: linear-gradient(135deg, rgba(29, 82, 59, 0.04), rgba(255, 255, 255, 0.94)), #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  padding: 24px;
+}
+
+.cockpitHero {
+  align-items: center;
+  background: linear-gradient(135deg, rgba(29, 82, 59, 0.05), rgba(255, 255, 255, 0.96)), #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 24px;
+}
+
+.heroControls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.kicker {
+  color: #1d523b;
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.heroPanel h1,
+.cockpitHero h1,
+.sectionTitle h1,
+.sectionHeader h1,
+.card h2,
+.card h1 {
+  color: #1a3425;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  margin: 0;
+}
+
+.heroPanel h1,
+.cockpitHero h1,
+.sectionTitle h1,
+.sectionHeader h1 {
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.floorplanHeading {
+  color: #1a3425;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.floorplanSubtitle {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 4px 0 0 0 !important;
+}
+
+.card h2,
+.card h1 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.heroPanel p,
+.cockpitHero p,
+.sectionTitle p,
+.sectionHeader p,
+.card p,
+.muted {
+  color: #64748b;
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin: 6px 0 0;
+}
+
+.dateControl {
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  min-width: 180px;
+  padding: 10px 12px;
+}
+
+.dateControl span,
+.card label span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.metricGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.statusGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+}
+
+.metricGrid article,
+.statusGrid article,
+.card {
+  background: #ffffff;
+  border: 1px solid #eef1f4;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.02);
+}
+
+.metricGrid article {
+  display: grid;
+  gap: 4px;
+  padding: 18px;
+}
+
+.statusGrid article {
+  display: grid;
+  gap: 4px;
+  min-height: 110px;
+  padding: 16px;
+}
+
+.metricGrid span,
+.statusGrid span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.metricGrid strong {
+  color: #1a3425;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.statusGrid strong {
+  color: #1a3425;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.metricGrid small,
+.statusGrid small {
+  color: #8a94a6;
+  font-size: 12.5px;
+}
+
+.card {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+}
+
+.sectionHeader {
+  min-width: 0;
+}
+
+.floorplanSelector {
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 6px;
+  color: #1a3425;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 38px;
+  outline: none;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.floorplanOverviewCard {
+  gap: 20px;
+}
+
+.legend {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.legend span {
+  align-items: center;
+  background: #fbfbf9;
+  border: 1px solid #eaedf1;
+  border-radius: 999px;
+  color: #4d5451;
+  display: inline-flex;
+  font-size: 11.5px;
+  font-weight: 600;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+}
+
+.legend i {
+  border-radius: 50%;
+  display: block;
+  height: 8px;
+  width: 8px;
+}
+
+.legendFree {
+  background: #1d523b;
+}
+
+.legendBooked {
+  background: #c69531;
+}
+
+.legendBlocked {
+  background: #94a3b8;
+}
+
+.floorplanControls,
+.filterBar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.floorplanControls select,
+.filterBar select {
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 8px;
+  color: #1a3425;
+  font: inherit;
+  min-height: 38px;
+  padding: 0 12px;
+}
+
+.filterBar .searchInput {
+  flex: 1 1 280px;
+}
+
+.segmentedControl {
+  background: #f6f8f7;
+  border: 1px solid #eaedf1;
+  border-radius: 8px;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+}
+
+.segmentedControl button {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: #4d5451;
+  font-size: 12.5px;
+  font-weight: 700;
+  min-height: 30px;
+  padding: 0 10px;
+}
+
+.segmentedControl .segmentActive,
+.segmentedControl button:hover {
+  background: #ffffff;
+  color: #1d523b;
+  box-shadow: 0 1px 4px rgba(16, 32, 51, 0.08);
+}
+
+/* ==========================================================================
+   Buttons and Forms
+   ========================================================================== */
+
+.primaryButton,
+.secondaryButton,
+.logoutButton,
+.textButton,
+.primaryButtonLink {
+  align-items: center;
+  border-radius: 8px;
+  display: inline-flex;
+  font-weight: 600;
+  font-size: 13.5px;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.primaryButton,
+.primaryButtonLink {
+  background: #1d523b;
+  border: 0;
+  box-shadow: 0 4px 12px rgba(29, 82, 59, 0.15);
+  color: #ffffff;
+}
+
+.primaryButton:hover,
+.primaryButtonLink:hover {
+  background: #153c2b;
+}
+
+.secondaryButton {
+  background: #ffffff;
+  border: 1px solid #dcdfe3;
+  color: #1a3425;
+}
+
+.secondaryButton:hover {
+  border-color: #1d523b;
+  color: #1d523b;
+}
+
+.logoutButton,
+.textButton {
+  background: transparent;
+  border: 1px solid #dcdfe3;
+  color: #4d5451;
+}
+
+.logoutButton:hover,
+.textButton:hover {
+  color: #dc3545;
+  border-color: #fecdd3;
+  background: #fff5f5;
+}
+
+.textButton {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.timeline,
+.reservationTable,
+.guestTable,
+.itemList,
+.barList {
+  display: grid;
+  gap: 8px;
+}
+
+.timeline article,
+.reservationTable article,
+.guestTable article,
+.itemList button {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.timeline article:hover,
+.reservationTable article:hover,
+.guestTable article:hover,
+.itemList button:hover {
+  border-color: #1d523b;
+  background: #fbfbf9;
+}
+
+.timeline article {
+  grid-template-columns: 70px minmax(0, 1fr) auto;
+}
+
+.reservationTable article {
+  grid-template-columns: 64px minmax(150px, 1.2fr) 120px minmax(140px, 1fr) 95px minmax(110px, 0.8fr) auto;
+}
+
+.guestTable article {
+  grid-template-columns: minmax(0, 1.5fr) 160px 160px 150px;
+}
+
+.timeline time,
+.reservationTable time {
+  color: #1d523b;
+  font-weight: 700;
+}
+
+.timeline strong,
+.reservationTable strong,
+.guestTable strong,
+.itemList strong {
+  color: #1a3425;
+  font-size: 14.5px;
+}
+
+.timeline span,
+.timeline small,
+.reservationTable span,
+.guestTable span,
+.itemList span,
+.itemList small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.reservationStatus {
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 11px !important;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 24px;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+
+.reservationStatusConfirmed {
+  background: #e8f4ee;
+  color: #1d523b !important;
+}
+
+.reservationStatusCancelled {
+  background: #fff5f5;
+  color: #c53030 !important;
+}
+
+.cancelledRow {
+  opacity: 0.5;
+}
+
+.nextBooking {
+  display: grid;
+  gap: 6px;
+}
+
+.nextBooking strong {
+  color: #1a3425;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.buttonRow,
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.statusLine {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.statusLine strong {
+  color: #1a3425;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.onlineDot,
+.warningDot {
+  border-radius: 50%;
+  display: block;
+  height: 10px;
+  width: 10px;
+}
+
+.onlineDot {
+  background: #16a35c;
+  box-shadow: 0 0 0 5px rgba(22, 163, 92, 0.12);
+}
+
+.warningDot {
+  background: #c69531;
+  box-shadow: 0 0 0 5px rgba(198, 149, 49, 0.16);
+}
+
+.actionList,
+.checkList,
+.setupList {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.actionList li,
+.checkList li {
+  border-left: 3px solid #1d523b;
+  color: #4d5451;
+  line-height: 1.5;
+  padding-left: 12px;
+  font-size: 13.5px;
+}
+
+.setupList li {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 8px;
+  color: #4d5451;
+  min-height: 40px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.setupStepButton {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 50px minmax(0, 1fr);
+  min-height: 40px;
+  padding: 8px 12px;
+  text-align: left;
+  width: 100%;
+}
+
+.setupStepButton:hover {
+  background: #fbfbf9;
+  color: #1d523b;
+}
+
+.setupList span,
+.setupStepButton span {
+  background: #edf1ed;
+  border-radius: 999px;
+  color: #64748b;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 6px;
+  text-align: center;
+}
+
+.setupDone span {
+  background: #e2f2e9;
+  color: #1d523b;
+}
+
+.cockpitBottomGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+}
+
+.benefitGrid {
+  display: grid;
+  gap: 8px;
+}
+
+.benefitGrid article {
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 8px;
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.benefitGrid strong {
+  color: #1a3425;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.benefitGrid span {
+  color: #64748b;
+  line-height: 1.4;
+  font-size: 13px;
+}
+
+.formGridTwo {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card label {
+  display: grid;
+  gap: 6px;
+}
+
+.topbar select,
+.dateInput,
+.searchInput,
+.dateControl input,
+.card input,
+.card select,
+.card textarea,
+.sectionHeader select {
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 6px;
+  color: #1a3425;
+  font: inherit;
+  min-height: 38px;
+  outline: none;
+  padding: 0 10px;
+  font-size: 13.5px;
+  transition: all 0.2s ease;
+}
+
+.topbar select:hover,
+.card input:hover,
+.card select:hover,
+.card textarea:hover {
+  border-color: #1d523b;
+}
+
+.topbar select:focus,
+.card input:focus,
+.card select:focus,
+.card textarea:focus {
+  border-color: #1d523b;
+  box-shadow: 0 0 0 3px rgba(29, 82, 59, 0.08);
+}
+
+.card textarea {
+  padding-bottom: 8px;
+  padding-top: 8px;
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Interactive Floorplan Editor Canvas
+   ========================================================================== */
+
+.floorplanCard {
+  background: #ffffff;
+  border: 1px solid #eef1f4;
+  border-radius: 16px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.03);
+  display: grid;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.floorplanToolbarCard {
+  background: #ffffff;
+  border-bottom: 1px solid #eaedf1;
+  padding: 12px 16px;
+}
+
+.toolbarContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toolbarTabs {
+  display: flex;
+  gap: 4px;
+}
+
+.tabButton,
+.activeTabButton {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  height: 36px;
+  padding: 0 16px;
+  cursor: pointer;
+  position: relative;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.tabButton:hover {
+  color: #1d523b;
+}
+
+.activeTabButton {
+  color: #1d523b;
+  font-weight: 700;
+}
+
+.activeTabButton::after {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #1d523b;
+}
+
+.toolbarActionsRight {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.outlineActionBtn {
+  background: #ffffff;
+  border: 1px solid #dcdfe3;
+  border-radius: 6px;
+  color: #4d5451;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  height: 32px;
+  padding: 0 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.outlineActionBtn:hover {
+  border-color: #1d523b;
+  color: #1d523b;
+  background: #fbfbf9;
+}
+
+.outlineActionBtnCompact {
+  background: #ffffff;
+  border: 1px solid #dcdfe3;
+  border-radius: 6px;
+  color: #4d5451;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  height: 32px;
+  padding: 0 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.outlineActionBtnCompact:hover {
+  border-color: #1d523b;
+  color: #1d523b;
+}
+
+.toolbarDivider {
+  width: 1px;
+  height: 18px;
+  background: #eaedf1;
+  margin: 0 4px;
+}
+
+.iconActionBtn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.iconActionBtn:hover {
+  background: #f0f3f1;
+  color: #1d523b;
+}
+
+/* Floorplan Workspace Container */
+.customerFloorplan {
+  background: #172016;
+  position: relative;
+  width: 100%;
+}
+
+.cockpitFloorplan {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  min-height: 420px;
+}
+
+.customerFloorplan img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.cockpitFloorplan img {
+  opacity: 0.96;
+}
+
+/* Table Circle Markers (Visual Overhaul) */
+.customerMarker {
+  align-items: center;
+  background: #ffffff;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  color: #1a3425;
+  display: flex;
+  font-size: 13.5px;
+  font-weight: 700;
+  height: 36px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.customerMarkerRound {
+  border-radius: 50% !important;
+  height: 40px !important;
+  width: 40px !important;
+}
+
+.cockpitMarker {
+  background: #1d523b;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  color: #ffffff;
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+}
+
+.cockpitMarkerBooked {
+  background: #c69531;
+  color: #ffffff;
+}
+
+.cockpitMarker.customerMarkerInactive {
+  background: rgba(148, 163, 184, 0.92);
+  color: #ffffff;
+}
+
+.customerMarkerSelected {
+  background: #1d523b !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(29, 82, 59, 0.25) !important;
+  z-index: 10;
+}
+
+.customerMarkerInactive {
+  background: #eaedf1;
+  color: #8a94a6;
+}
+
+/* Glowing Selection Box overlaying active table coords */
+.selectionHighlightBox {
+  position: absolute;
+  pointer-events: none;
+  border: 2.5px solid #1d523b;
+  box-shadow: 0 0 16px rgba(29, 82, 59, 0.35);
+  z-index: 9;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.handleDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.8px solid #1d523b;
+  background: #ffffff;
+  position: absolute;
+}
+
+/* Canvas Bottom Control Zoom Bar */
+.canvasBottomToolbar {
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1px solid #eaedf1;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 5;
+}
+
+.zoomControls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.zoomBtn {
+  background: transparent;
+  border: none;
+  color: #4d5451;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zoomBtn:hover {
+  background: #f0f3f1;
+  color: #1d523b;
+}
+
+.zoomLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a3425;
+  min-width: 42px;
+  text-align: center;
+}
+
+.zoomFitBtn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zoomFitBtn:hover {
+  background: #f0f3f1;
+  color: #1d523b;
+}
+
+.canvasInstruction {
+  display: flex;
+  align-items: center;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.historyControls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.historyBtn {
+  background: transparent;
+  border: none;
+  color: #4d5451;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.historyBtn:hover {
+  background: #f0f3f1;
+  color: #1d523b;
+}
+
+/* ==========================================================================
+   Selected Table Edit Panel (Right Sidebar)
+   ========================================================================== */
+
+.editTableCard {
+  background: #ffffff;
+  border: 1px solid #eef1f4;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.editTableCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eaedf1;
+  padding-bottom: 14px;
+}
+
+.uppercaseLabel {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8a94a6;
+  text-transform: uppercase;
+}
+
+.selectedTableHeading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a3425;
+  margin: 2px 0 0 0;
+}
+
+.tableLayoutIcon {
+  color: #8a94a6;
+}
+
+.editField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.editField span {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.03em;
+}
+
+.editInput {
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 6px;
+  color: #1a3425;
+  font-family: inherit;
+  font-size: 13.5px;
+  height: 38px;
+  outline: none;
+  padding: 0 12px;
+  transition: all 0.2s ease;
+}
+
+.editInput:hover {
+  border-color: #1d523b;
+}
+
+.editInput:focus {
+  border-color: #1d523b;
+  box-shadow: 0 0 0 3px rgba(29, 82, 59, 0.08);
+}
+
+/* Capacity Counter Layout */
+.counterWrapper {
+  display: flex;
+  border: 1px solid #eaedf1;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 38px;
+}
+
+.counterBtn {
+  width: 38px;
+  background: #fbfbf9;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4d5451;
+  transition: all 0.2s ease;
+}
+
+.counterBtn:hover {
+  background: #f0f3f1;
+  color: #1d523b;
+}
+
+.counterInput {
+  flex: 1;
+  border: none !important;
+  outline: none;
+  text-align: center;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a3425;
+  background: #ffffff;
+  width: 100%;
+}
+
+.counterInput::-webkit-outer-spin-button,
+.counterInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Custom Dropdown Selector with Status Dot */
+.dropdownWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.statusGreenDot {
+  position: absolute;
+  left: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a35c;
+  box-shadow: 0 0 0 3px rgba(22, 163, 92, 0.15);
+  pointer-events: none;
+}
+
+.editSelect {
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 6px;
+  color: #1a3425;
+  font-family: inherit;
+  font-size: 13.5px;
+  height: 38px;
+  outline: none;
+  padding: 0 30px 0 28px;
+  width: 100%;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: all 0.2s ease;
+}
+
+.editSelect:hover {
+  border-color: #1d523b;
+}
+
+.editSelect:focus {
+  border-color: #1d523b;
+  box-shadow: 0 0 0 3px rgba(29, 82, 59, 0.08);
+}
+
+.selectChevron {
+  position: absolute;
+  right: 12px;
+  color: #8a94a6;
+  pointer-events: none;
+}
+
+.editTextarea {
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 6px;
+  color: #1a3425;
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  padding: 8px 12px;
+  resize: vertical;
+  min-height: 80px;
+  transition: all 0.2s ease;
+}
+
+.editTextarea:hover {
+  border-color: #1d523b;
+}
+
+.editTextarea:focus {
+  border-color: #1d523b;
+  box-shadow: 0 0 0 3px rgba(29, 82, 59, 0.08);
+}
+
+.charCounter {
+  position: absolute;
+  bottom: -18px;
+  right: 2px;
+  font-size: 10.5px;
+  font-weight: 550;
+  color: #8a94a6;
+}
+
+/* Info circle Visibility Banner */
+.infoBanner {
+  display: flex;
+  align-items: flex-start;
+  background: #f0f7f4;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 4px;
+}
+
+.infoBanner span {
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.45;
+  color: #1d523b;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.primarySaveButton {
+  background: #1a3425;
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  height: 42px;
+  transition: all 0.2s ease;
+  width: 100%;
+  margin-top: 8px;
+  box-shadow: 0 4px 12px rgba(26, 52, 37, 0.15);
+}
+
+.primarySaveButton:hover {
+  background: #254534;
+}
+
+.primarySaveButton:disabled {
+  background: #8a94a6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Floorplan Details Summary Badge */
+.floorplanSummary {
+  align-items: end;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(23, 50, 77, 0.1);
+  border-radius: 12px;
+  bottom: 16px;
+  box-shadow: 0 18px 35px rgba(16, 32, 51, 0.18);
+  color: #102033;
+  display: grid;
+  gap: 2px;
+  min-width: 130px;
+  padding: 14px;
+  position: absolute;
+  right: 16px;
+}
+
+.floorplanSummary strong {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.floorplanSummary span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.tableDetailPanel {
+  gap: 14px;
+}
+
+.tableDetailHeader {
+  align-items: start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.tableDetailHeader h2 {
+  margin: 0;
+}
+
+.liveStatusBadge {
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 850;
+  padding: 6px 9px;
+  text-transform: uppercase;
+}
+
+.liveStatusfree {
+  background: #e8f4ee;
+  color: #1d523b;
+}
+
+.liveStatusreserved {
+  background: #fff5df;
+  color: #8a5d08;
+}
+
+.liveStatusblocked {
+  background: #eef2f7;
+  color: #64748b;
+}
+
+.tableDetailGrid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tableDetailGrid article,
+.reservationMiniCard {
+  background: #fbfbf9;
+  border: 1px solid #eaedf1;
+  border-radius: 8px;
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+}
+
+.tableDetailGrid span,
+.detailBlock > span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.tableDetailGrid strong,
+.reservationMiniCard strong {
+  color: #1a3425;
+  font-size: 14px;
+}
+
+.detailBlock {
+  display: grid;
+  gap: 8px;
+}
+
+.reservationMiniCard span,
+.reservationMiniCard small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.reservationMiniList {
+  display: grid;
+  gap: 6px;
+}
+
+.reservationMiniList article {
+  align-items: center;
+  border: 1px solid #eaedf1;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  padding: 8px 10px;
+}
+
+.reservationMiniList time {
+  color: #1d523b;
+  font-weight: 800;
+}
+
+.quickActionGrid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.itemList button {
+  grid-template-columns: minmax(0, 1fr) 120px 100px;
+  text-align: left;
+}
+
+.itemList .activeItemRow {
+  border-color: rgba(29, 82, 59, 0.32);
+  box-shadow: inset 0 0 0 1px rgba(29, 82, 59, 0.12);
+}
+
+.lockedDesign {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.swatchGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.swatchGrid article {
+  background: #ffffff;
+  border: 1px solid #eaedf1;
+  border-radius: 10px;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+
+.swatchGrid i {
+  border: 1px solid #eaedf1;
+  border-radius: 8px;
+  display: block;
+  height: 38px;
+}
+
+.swatchGrid span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.swatchGrid strong {
+  color: #1a3425;
+  font-size: 12px;
+}
+
+.miniPreview {
+  border: 1px solid #eaedf1;
+  border-radius: 12px;
+  height: 520px;
+  width: 100%;
+}
+
+.embedBox {
+  background: #0f1724;
+  border-radius: 12px;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.embedBox pre {
+  margin: 0;
+  max-width: 100%;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.embedBox code {
+  color: #e6f0ff;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.barList article {
+  align-items: center;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 90px minmax(0, 1fr) 36px;
+}
+
+.barList div {
+  background: #edf1ed;
+  border-radius: 999px;
+  height: 9px;
+  overflow: hidden;
+}
+
+.barList i {
+  background: #1d523b;
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+}
+
+.barList span,
+.barList strong {
+  color: #1a3425;
+  font-size: 13px;
+}
+
+.emptyState {
+  background: #fbfbf9;
+  border: 1px dashed #dcdfe3;
+  border-radius: 8px;
+  color: #64748b;
+  margin: 0;
+  padding: 14px;
+  font-size: 13.5px;
+}
+
+.guidedEmpty {
+  background: #fbfbf9;
+  border: 1px dashed #dcdfe3;
+  border-radius: 12px;
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.guidedEmpty h2 {
+  color: #1a3425;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.guidedEmpty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.errorBanner,
+.noticeBanner,
+.loadingBar {
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13.5px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+}
+
+.errorBanner {
+  background: #fff5f5;
+  border: 1px solid #fee2e2;
+  color: #c53030;
+}
+
+.noticeBanner {
+  background: #f0f7f4;
+  border: 1px solid #d4ece0;
+  color: #1d523b;
+}
+
+.loadingBar {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+}
+
+/* ==========================================================================
+   Responsive Constraints & Media Queries
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .portalShell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    min-height: auto;
+    position: static;
+    height: auto;
+  }
+
+  .navigation {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pageGrid,
+  .cockpitLayout,
+  .floorplanLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .statusGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sideStack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .contentArea,
+  .topbar,
+  .sidebar {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .topbar,
+  .topbarActions,
+  .heroPanel,
+  .cockpitHero,
+  .heroControls,
+  .sectionHeader,
+  .lockedDesign {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .metricGrid,
+  .statusGrid,
+  .cockpitBottomGrid,
+  .benefitGrid,
+  .swatchGrid,
+  .navigation,
+  .sideStack,
+  .formGridTwo {
+    grid-template-columns: 1fr;
+  }
+
+  .reservationTable article,
+  .guestTable article,
+  .timeline article,
+  .setupList li,
+  .itemList button {
+    grid-template-columns: 1fr;
+  }
+
+  .cockpitFloorplan {
+    min-height: 280px;
+  }
+
+  .floorplanSummary {
+    bottom: 10px;
+    left: 10px;
+    right: auto;
+  }
+
+  .legend,
+  .buttonRow,
+  .emptyActions {
+    justify-content: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Zone Overlays & Drawing
+   ========================================================================== */
+
+.zoneOverlay {
+  border: 2px solid;
+  border-radius: 6px;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.2s;
+}
+
+.zoneLabel {
+  align-items: center;
+  display: flex;
+  font-size: 11px;
+  font-weight: 700;
+  gap: 6px;
+  left: 8px;
+  letter-spacing: 0.03em;
+  position: absolute;
+  top: 6px;
+  text-transform: uppercase;
+}
+
+.zoneLabel button.zoneDeleteBtn {
+  pointer-events: all;
+}
+
+.zoneBadge {
+  background: rgba(255,255,255,0.85);
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+}
+
+.zoneDeleteBtn {
+  background: rgba(255,255,255,0.85);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  height: 18px;
+  line-height: 1;
+  padding: 0;
+  pointer-events: all;
+  width: 18px;
+}
+
+.rubberBand {
+  border: 2px dashed #1d523b;
+  background: rgba(29,82,59,0.08);
+  border-radius: 4px;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* ==========================================================================
+   Zone Stats Grid
+   ========================================================================== */
+
+.zoneStatsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.zoneStatCard {
+  background: #fff;
+  border-left: 4px solid #1d523b;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+}
+
+.zoneStatCard strong {
+  color: #1a3425;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.zoneStatCard span {
+  color: #5a7a6a;
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Edit Panel Tabs
+   ========================================================================== */
+
+.editPanelTabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.editPanelTabBtn {
+  background: transparent;
+  border: 1px solid #e2e8e5;
+  border-radius: 6px;
+  color: #5a7a6a;
+  cursor: pointer;
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 6px;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.editPanelTabBtn:hover {
+  background: #f0f7f4;
+  color: #1d523b;
+}
+
+.editPanelTabActive {
+  background: #1d523b;
+  border: 1px solid #1d523b;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 6px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Lock Button
+   ========================================================================== */
+
+.lockBtn {
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid #e2e8e5;
+  border-radius: 8px;
+  color: #5a7a6a;
+  cursor: pointer;
+  display: flex;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 5px;
+  padding: 6px 10px;
+  transition: all 0.15s;
+}
+
+.lockBtn:hover {
+  background: #f7faf9;
+  border-color: #1d523b;
+  color: #1d523b;
+}
+
+.lockBtnActive {
+  align-items: center;
+  background: #fef3f3;
+  border: 1.5px solid #ef4444;
+  border-radius: 8px;
+  color: #dc2626;
+  cursor: pointer;
+  display: flex;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 5px;
+  padding: 6px 10px;
+  transition: all 0.15s;
+}
+
+.lockBtnActive:hover {
+  background: #fee2e2;
+}
+
+/* ==========================================================================
+   Promo Badge & Preview
+   ========================================================================== */
+
+.promoBadge {
+  font-size: 9px;
+  position: absolute;
+  right: -4px;
+  top: -4px;
+}
+
+.promoBannerPreview {
+  align-items: center;
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 10px 12px;
+}
+
+.promoBannerPreview span:first-child {
+  font-size: 18px;
+}
+
+.promoBannerPreview span:last-child {
+  color: #92400e;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Modal Overlay
+   ========================================================================== */
+
+.modalOverlay {
+  align-items: center;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  z-index: 1000;
+}
+
+.modalBox {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 380px;
+  padding: 28px;
+  width: 90%;
+}
+
+.modalTitle {
+  color: #1a3425;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.modalActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Color Picker Row
+   ========================================================================== */
+
+.colorPickerRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.colorSwatch {
+  border: 3px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 28px;
+  transition: transform 0.15s;
+  width: 28px;
+}
+
+.colorSwatch:hover {
+  transform: scale(1.15);
+}
+
+.colorSwatchActive {
+  border-color: #1a3425;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 28px;
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+  transform: scale(1.1);
+  width: 28px;
+}
+
+/* ==========================================================================
+   Canvas Bottom Toolbar
+   ========================================================================== */
+
+.canvasBottomToolbar {
+  align-items: center;
+  background: #fff;
+  border-top: 1px solid #eaedf1;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 8px 14px;
+}
+
+.zoomControls {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.zoomBtn {
+  align-items: center;
+  background: #f7faf9;
+  border: 1px solid #e2e8e5;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  width: 28px;
+}
+
+.zoomBtn:hover {
+  background: #e7f3ee;
+  border-color: #1d523b;
+}
+
+.zoomLabel {
+  color: #5a7a6a;
+  font-size: 12px;
+  min-width: 36px;
+  text-align: center;
+}
+
+.canvasInstruction {
+  align-items: center;
+  color: #8a9e96;
+  display: flex;
+  font-size: 12px;
+}
+
+.historyControls {
+  display: flex;
+  gap: 4px;
+}
+
+.historyBtn {
+  background: transparent;
+  border: 1px solid #e2e8e5;
+  border-radius: 5px;
+  color: #8a9e96;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.historyBtn:hover {
+  color: #1d523b;
+  border-color: #1d523b;
+}
+
+/* ==========================================================================
+   Draw Zone Button States
+   ========================================================================== */
+
+.activeDrawBtn {
+  align-items: center;
+  background: #1d523b;
+  border: 1.5px solid #1d523b;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 4px;
+  padding: 7px 14px;
+  transition: all 0.15s;
+}
+
+.outlineActionBtnActive {
+  align-items: center;
+  background: #f0f7f4;
+  border: 1.5px solid #1d523b;
+  border-radius: 8px;
+  color: #1d523b;
+  cursor: pointer;
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  transition: all 0.15s;
+}
+
+/* ==========================================================================
+   Marker inactive style
+   ========================================================================== */
+
+.customerMarkerInactive {
+  background: #e5e7eb !important;
+  color: #9ca3af !important;
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   Dark Placewise Dashboard Refresh
+   ========================================================================== */
+
+.portalShell,
+.loadingShell {
+  background: #030303;
+  color: #f4f7f4;
+}
+
+.portalShell {
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+
+.sidebar {
+  background: #050605;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 24px 14px 18px;
+}
+
+.logoBlock {
+  height: 44px;
+  margin-bottom: 28px;
+  overflow: hidden;
+  padding: 0 8px;
+  width: 184px;
+}
+
+.logoBlock img {
+  margin-left: -106px;
+  margin-top: -18px;
+  width: 380px;
+}
+
+.navigation {
+  gap: 8px;
+}
+
+.navigation button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: rgba(246, 255, 249, 0.68);
+  font-size: 15px;
+  font-weight: 760;
+  min-height: 50px;
+  padding: 0 16px;
+}
+
+.navigation button svg {
+  color: rgba(246, 255, 249, 0.56);
+  opacity: 1;
+}
+
+.navigation button:hover {
+  background: rgba(8, 245, 138, 0.06);
+  border-color: rgba(8, 245, 138, 0.16);
+  color: #f6fff9;
+}
+
+.navigation .navActive {
+  background: rgba(8, 245, 138, 0.11);
+  border-color: rgba(8, 245, 138, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  color: #68f4ad !important;
+}
+
+.navigation .navActive svg {
+  color: #08f58a;
+}
+
+.tipCard,
+.supportButton {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: rgba(246, 255, 249, 0.72);
+}
+
+.tipTitle,
+.tipLink {
+  color: #68f4ad;
+}
+
+.tipCard span {
+  color: rgba(246, 255, 249, 0.56);
+}
+
+.supportButton:hover {
+  background: rgba(8, 245, 138, 0.08);
+  border-color: rgba(8, 245, 138, 0.24);
+  color: #68f4ad;
+}
+
+.portalMain {
+  background:
+    radial-gradient(circle at 72% 0%, rgba(8, 245, 138, 0.08), transparent 28rem),
+    #030303;
+}
+
+.topbar {
+  background: rgba(3, 3, 3, 0.86);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 72px;
+}
+
+.customerSelect,
+.previewButton,
+.logoutButton,
+.textButton,
+.secondaryButton,
+.floorplanSelector,
+.floorplanControls select,
+.filterBar select,
+.topbar select,
+.dateInput,
+.searchInput,
+.dateControl input,
+.card input,
+.card select,
+.card textarea,
+.sectionHeader select,
+.editInput,
+.editSelect,
+.editTextarea {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f6fff9;
+}
+
+.customerSelect:hover,
+.previewButton:hover:not(:disabled),
+.secondaryButton:hover,
+.card input:hover,
+.card select:hover,
+.card textarea:hover {
+  background: rgba(8, 245, 138, 0.06);
+  border-color: rgba(8, 245, 138, 0.3);
+  color: #68f4ad;
+}
+
+.topbar select:focus,
+.card input:focus,
+.card select:focus,
+.card textarea:focus,
+.editInput:focus,
+.editSelect:focus,
+.editTextarea:focus {
+  border-color: rgba(104, 244, 173, 0.7);
+  box-shadow: 0 0 0 4px rgba(8, 245, 138, 0.1);
+}
+
+.checkIcon {
+  color: #08f58a;
+  stroke: #08f58a;
+}
+
+.chevronIcon,
+.savedStatus,
+.userTextInfo small,
+.card p,
+.muted,
+.heroPanel p,
+.cockpitHero p,
+.sectionTitle p,
+.sectionHeader p,
+.timeline span,
+.timeline small,
+.reservationTable span,
+.guestTable span,
+.itemList span,
+.itemList small,
+.metricGrid small,
+.statusGrid small {
+  color: rgba(246, 255, 249, 0.54);
+}
+
+.savedStatus span,
+.userTextInfo strong {
+  color: rgba(246, 255, 249, 0.88);
+}
+
+.avatarCircle,
+.primaryButton,
+.primaryButtonLink,
+.primarySaveButton {
+  background: #08f58a;
+  box-shadow: 0 14px 42px rgba(8, 245, 138, 0.16);
+  color: #03140c;
+}
+
+.primaryButton:hover,
+.primaryButtonLink:hover,
+.primarySaveButton:hover {
+  background: #68f4ad;
+}
+
+.contentArea {
+  padding: 28px 34px 42px;
+}
+
+.pageGrid,
+.floorplanLayout {
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+.cockpitLayout {
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+.heroPanel,
+.cockpitHero,
+.card,
+.metricGrid article,
+.statusGrid article,
+.floorplanCard,
+.floorplanToolbarCard,
+.editTableCard,
+.guidedEmpty,
+.timeline article,
+.reservationTable article,
+.guestTable article,
+.itemList button,
+.benefitGrid article,
+.tableDetailGrid article,
+.reservationMiniCard,
+.reservationMiniList article,
+.swatchGrid article,
+.dateControl {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025)),
+    #111312;
+  border-color: rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.heroPanel,
+.cockpitHero {
+  padding: 24px;
+}
+
+.metricGrid {
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(170px, 1fr));
+}
+
+.metricGrid article,
+.statusGrid article {
+  min-height: 126px;
+  padding: 22px;
+}
+
+.heroPanel h1,
+.cockpitHero h1,
+.sectionTitle h1,
+.sectionHeader h1,
+.card h2,
+.card h1,
+.floorplanHeading,
+.guidedEmpty h2,
+.metricGrid strong,
+.statusGrid strong,
+.nextBooking strong,
+.statusLine strong,
+.timeline strong,
+.reservationTable strong,
+.guestTable strong,
+.itemList strong,
+.benefitGrid strong,
+.tableDetailGrid strong,
+.reservationMiniCard strong,
+.selectedTableHeading,
+.swatchGrid strong,
+.barList span,
+.barList strong {
+  color: #f6fff9;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.heroPanel h1,
+.cockpitHero h1,
+.sectionTitle h1,
+.sectionHeader h1 {
+  font-size: 32px;
+  font-weight: 850;
+  letter-spacing: 0;
+}
+
+.card h2,
+.card h1 {
+  font-size: 20px;
+  font-weight: 820;
+}
+
+.kicker,
+.metricGrid time,
+.timeline time,
+.reservationMiniList time,
+.statusLine strong,
+.card label span,
+.dateControl span,
+.metricGrid span,
+.statusGrid span,
+.tableDetailGrid span,
+.detailBlock > span,
+.editField span,
+.uppercaseLabel {
+  color: rgba(246, 255, 249, 0.5);
+  letter-spacing: 0;
+}
+
+.metricGrid strong,
+.statusGrid strong {
+  font-size: 34px;
+}
+
+.metricGrid article::before,
+.statusGrid article::before {
+  background: rgba(8, 245, 138, 0.14);
+  border-radius: 999px;
+  content: "";
+  height: 10px;
+  justify-self: start;
+  width: 10px;
+}
+
+.floorplanCard {
+  overflow: hidden;
+}
+
+.floorplanToolbarCard {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.toolbarContent,
+.canvasBottomToolbar,
+.editTableCardHeader {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.segmentedControl,
+.outlineActionBtn,
+.outlineActionBtnActive,
+.lockBtn,
+.zoomBtn,
+.historyBtn,
+.tabButton,
+.activeTabButton,
+.counterBtn,
+.setupList span,
+.setupStepButton span,
+.legend span {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+  color: rgba(246, 255, 249, 0.64);
+}
+
+.segmentedControl .segmentActive,
+.segmentedControl button:hover,
+.activeTabButton,
+.activeDrawBtn,
+.editPanelTabActive {
+  background: rgba(8, 245, 138, 0.12);
+  border-color: rgba(8, 245, 138, 0.24);
+  color: #68f4ad;
+}
+
+.tabButton:hover,
+.activeTabButton,
+.toolbarActionsRight button:hover,
+.historyBtn:hover,
+.zoomBtn:hover,
+.lockBtn:hover,
+.setupStepButton:hover {
+  color: #68f4ad;
+}
+
+.floorplanCanvas,
+.cockpitFloorplan,
+.miniPreview {
+  background: #070807;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.reservationStatusConfirmed,
+.liveStatusfree,
+.setupDone span,
+.onlineDot {
+  background: rgba(8, 245, 138, 0.16);
+  color: #68f4ad !important;
+}
+
+.reservationStatusCancelled,
+.liveStatusblocked,
+.warningDot {
+  background: rgba(255, 90, 109, 0.14);
+  color: #ff9aa6 !important;
+}
+
+.noticeBanner,
+.infoBanner {
+  background: rgba(8, 245, 138, 0.08);
+  border-color: rgba(8, 245, 138, 0.2);
+  color: #68f4ad;
+}
+
+.errorBanner {
+  background: rgba(255, 90, 109, 0.09);
+  border-color: rgba(255, 90, 109, 0.2);
+  color: #ff9aa6;
+}
+
+.loadingBar,
+.emptyState {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(246, 255, 249, 0.58);
+}
+
+.barList div {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.barList i {
+  background: #08f58a;
+}
+
+.legendFree,
+.onlineDot {
+  background: #08f58a;
+}
+
+.legendBooked {
+  background: #facc15;
+}
+
+.legendBlocked {
+  background: #9ca3af;
+}
+
+.modalOverlay {
+  background: rgba(0, 0, 0, 0.74);
+}
+
+.modalBox {
+  background: #111312;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modalTitle {
+  color: #f6fff9;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.activeReservationRow {
+  border-color: rgba(8, 245, 138, 0.42) !important;
+  box-shadow: inset 3px 0 0 #08f58a;
+}
+
+.reservationTable article {
+  cursor: pointer;
+}
+
+.reservationDetailCard {
+  display: grid;
+  gap: 16px;
+}
+
+.detailHeaderRow,
+.widgetStatusRow {
+  align-items: flex-start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.widgetThemeGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.widgetThemeGrid label {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+
+.widgetThemeGrid input[type="color"] {
+  background: transparent;
+  border: 0;
+  height: 42px;
+  padding: 0;
+  width: 100%;
+}
+
+.widgetThemeGrid strong {
+  color: rgba(246, 255, 249, 0.72);
+  font-size: 12px;
+}
+
+.floorplanHeaderActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.syncBadge {
+  align-items: center;
+  background: rgba(8, 245, 138, 0.13);
+  border: 1px solid rgba(8, 245, 138, 0.24);
+  border-radius: 999px;
+  color: #68f4ad;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 800;
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.adminWidgetPreview {
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  height: 540px;
+  overflow: auto;
+  width: 100%;
+}
+
+.adminWidgetPreview :global(.widgetShell) {
+  min-height: auto;
+}
+
+@media (max-width: 920px) {
+  .detailHeaderRow,
+  .widgetStatusRow {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .widgetThemeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .floorplanHeaderActions {
+    justify-content: stretch;
+  }
+}

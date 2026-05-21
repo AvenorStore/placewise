@@ -1,0 +1,283 @@
+.visual {
+  display: block;
+  filter: drop-shadow(0 0 12px rgba(217, 177, 121, 0.22));
+  height: auto;
+  overflow: visible;
+  width: 100%;
+}
+
+.streamTrace,
+.streamPulse,
+.fineStream,
+.wallHalo,
+.wallLine,
+.detailLine,
+.brightSegment,
+.doorSwing,
+.tableTop,
+.smallTableTop,
+.seat,
+.booths rect,
+.barStools circle {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.streamTrace {
+  opacity: 0;
+  stroke: rgba(217, 177, 121, 0.2);
+  stroke-linecap: round;
+  stroke-width: 0.55;
+  animation: traceReveal 0.8s ease forwards var(--delay);
+}
+
+.fineStream {
+  opacity: 0;
+  stroke: rgba(217, 177, 121, 0.12);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-width: 0.48;
+  animation: drawLine 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
+}
+
+.streamPulse {
+  filter: url("#hero-glow");
+  opacity: 0;
+  stroke: url("#hero-stream");
+  stroke-dasharray: 22 168;
+  stroke-dashoffset: 230;
+  stroke-linecap: round;
+  stroke-width: 1.35;
+  animation:
+    traceReveal 0.3s ease forwards var(--delay),
+    streamFlow 1.55s linear infinite var(--delay);
+}
+
+.streamNode,
+.planNode {
+  fill: #fff5d5;
+  filter: url("#hero-glow");
+  opacity: 0;
+  animation: sparkIn 0.85s ease forwards var(--delay);
+}
+
+.floorplan {
+  filter: drop-shadow(0 0 14px rgba(217, 177, 121, 0.3));
+}
+
+.planPlate {
+  fill: rgba(217, 177, 121, 0.018);
+  opacity: 0;
+  stroke: rgba(217, 177, 121, 0.06);
+  stroke-width: 0.7;
+  animation: plateReveal 0.72s ease forwards 0.64s;
+}
+
+.wallHalo {
+  filter: url("#plan-halo");
+  opacity: 0;
+  stroke: rgba(255, 224, 166, 0.55);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linejoin: round;
+  stroke-width: 2.8;
+  animation: drawLine 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
+}
+
+.wallLine {
+  opacity: 0;
+  stroke: rgba(255, 239, 201, 0.95);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linejoin: round;
+  stroke-width: 1.18;
+  animation: drawLine 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
+}
+
+.detailLine {
+  opacity: 0;
+  stroke: rgba(217, 177, 121, 0.3);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-width: 0.52;
+  animation: drawLine 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
+}
+
+.brightSegment {
+  filter: url("#hero-glow");
+  opacity: 0;
+  stroke: rgba(255, 245, 215, 0.94);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-width: 1.55;
+  animation: drawLine 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
+}
+
+.doorSwing {
+  opacity: 0;
+  stroke: rgba(255, 239, 201, 0.48);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-width: 0.72;
+  animation: drawLine 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
+}
+
+.tableGroup,
+.smallTableGroup,
+.booths,
+.barStools {
+  opacity: 0;
+  animation: groupReveal 0.48s ease forwards var(--delay);
+}
+
+.tableTop {
+  fill: rgba(217, 177, 121, 0.03);
+  stroke: rgba(226, 181, 113, 0.7);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: 0.78;
+  animation: drawLine 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
+}
+
+.smallTableTop {
+  fill: rgba(217, 177, 121, 0.025);
+  stroke: rgba(226, 181, 113, 0.62);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: 0.68;
+  animation: drawLine 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
+}
+
+.seat {
+  fill: rgba(217, 177, 121, 0.025);
+  stroke: rgba(226, 181, 113, 0.58);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: 0.62;
+  animation: drawLine 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards calc(var(--delay) + 0.06s);
+}
+
+.booths rect {
+  fill: rgba(217, 177, 121, 0.025);
+  stroke: rgba(226, 181, 113, 0.5);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: 0.65;
+  animation: drawLine 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
+}
+
+.barStools circle {
+  fill: transparent;
+  stroke: rgba(226, 181, 113, 0.55);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: 0.62;
+  animation: drawLine 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
+}
+
+@keyframes traceReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes streamFlow {
+  from {
+    stroke-dashoffset: 230;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes plateReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.99);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+@keyframes drawLine {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes groupReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sparkIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1.35);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  100% {
+    opacity: 0.86;
+    transform: scale(1);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streamTrace,
+  .streamPulse,
+  .fineStream,
+  .streamNode,
+  .planPlate,
+  .wallHalo,
+  .wallLine,
+  .detailLine,
+  .brightSegment,
+  .doorSwing,
+  .tableGroup,
+  .smallTableGroup,
+  .tableTop,
+  .smallTableTop,
+  .seat,
+  .booths,
+  .booths rect,
+  .barStools,
+  .barStools circle,
+  .planNode {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}

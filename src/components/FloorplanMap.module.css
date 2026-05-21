@@ -1,0 +1,143 @@
+.mapFrame {
+  background: rgba(255, 248, 236, 0.86);
+  border: 1px solid rgba(122, 84, 51, 0.18);
+  border-radius: 8px;
+  box-shadow: 0 30px 80px rgba(84, 58, 36, 0.16);
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(8px, 1.4vw, 16px);
+  width: 100%;
+}
+
+.mapCanvas {
+  aspect-ratio: 1672 / 941;
+  background: #f8ead1;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.hotspotLayer {
+  inset: 0;
+  position: absolute;
+  z-index: 2;
+}
+
+.hotspot {
+  outline: none;
+  padding: 0;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.tableHotspot {
+  align-items: center;
+  background: #fff8ec;
+  border: 1px solid rgba(35, 56, 46, 0.48);
+  border-radius: 999px;
+  box-shadow:
+    0 7px 16px rgba(35, 56, 46, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.64);
+  color: #23382e;
+  display: flex;
+  font-size: 13px;
+  font-weight: 900;
+  height: 32px;
+  justify-content: center;
+  line-height: 1;
+  min-height: 28px;
+  min-width: 28px;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+  width: 32px;
+  z-index: 3;
+}
+
+.markerLabel {
+  pointer-events: none;
+}
+
+.circle {
+  border-radius: 999px;
+}
+
+.rect {
+  border-radius: 16px;
+}
+
+.zoneHotspot {
+  background: transparent;
+  border: 1px solid transparent;
+  opacity: 0;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+  z-index: 1;
+}
+
+.tableHotspot:hover,
+.tableHotspot:focus-visible {
+  border-color: rgba(168, 84, 55, 0.82);
+  box-shadow:
+    0 0 0 5px rgba(168, 84, 55, 0.18),
+    0 12px 24px rgba(82, 54, 32, 0.22);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.tableHotspot.hotspotSelected {
+  background: #c99d30;
+  border-color: #fff8ec;
+  box-shadow:
+    0 0 0 6px rgba(201, 157, 48, 0.26),
+    0 14px 30px rgba(151, 109, 20, 0.3);
+  color: #fff8ec;
+}
+
+.tableHotspot.hotspotAvailable {
+  background: #fff8ec;
+}
+
+.tableHotspot.hotspotUnavailable {
+  background: rgba(245, 232, 211, 0.88);
+  border-color: rgba(94, 84, 72, 0.24);
+  box-shadow: 0 5px 12px rgba(45, 38, 31, 0.12);
+  color: rgba(68, 59, 50, 0.48);
+  cursor: not-allowed;
+}
+
+.tableHotspot.hotspotUnavailable:hover,
+.tableHotspot.hotspotUnavailable:focus-visible {
+  border-color: rgba(94, 84, 72, 0.24);
+  box-shadow: 0 5px 12px rgba(45, 38, 31, 0.12);
+  transform: translate(-50%, -50%);
+}
+
+.zoneHotspot:hover,
+.zoneHotspot:focus-visible,
+.zoneHotspot.hotspotSelected {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .mapFrame {
+    padding: 7px;
+    width: min(330px, calc(100vw - 40px));
+  }
+
+  .tableHotspot {
+    font-size: 12px;
+    height: 28px;
+    width: 28px;
+  }
+}
