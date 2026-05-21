@@ -123,6 +123,13 @@ function PublicWidgetPage({ widgetSlug }: PublicWidgetPageProps) {
         }
       } catch (loadError) {
         if (active) {
+          if (widgetSlug === "lindenhof") {
+            setBundle(fallbackBundle);
+            setError("");
+            hasLoadedOnce = true;
+            return;
+          }
+
           setBundle(null);
           setError(
             loadError instanceof Error
