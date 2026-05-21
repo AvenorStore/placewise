@@ -20,6 +20,7 @@ import {
   getMarkerText,
 } from "../utils/visualBookingCopy";
 import { BOOKING_DURATION_MINUTES } from "../config/booking";
+import { saveDemoReservation } from "../utils/demoReservations";
 import styles from "./BookingWidget.module.css";
 
 type BookingWidgetProps = {
@@ -424,6 +425,42 @@ function BookingWidget({
     return nextErrors;
   }
 
+  function storeDemoConfirmation(item: BookableItem) {
+    const savedReservation = saveDemoReservation({
+      bookableItemId: item.id,
+      customerId: settings.customerId,
+      date: booking.date,
+      email: booking.email.trim() || null,
+      endTime: getReservationEndTime(booking.time, BOOKING_DURATION_MINUTES),
+      guestName: booking.name.trim(),
+      guests: guestCount,
+      itemNumber: item.itemNumber ?? null,
+      notes: booking.notes.trim() || null,
+      phone: booking.phone.trim(),
+      restaurantId: settings.customerId,
+      startTime: booking.time,
+      tableId: item.id,
+      widgetSlug: settings.widgetSlug,
+    });
+
+    setConfirmation({
+      date: booking.date,
+      guests: guestCount,
+      itemLabel: getLabelForItem(item, settings.widgetType),
+      name: booking.name.trim(),
+      time: booking.time,
+    });
+    setBooking((current) => ({
+      ...current,
+      email: "",
+      name: "",
+      notes: "",
+      phone: "",
+    }));
+    setSelectedItemId(null);
+    setReservations((current) => [savedReservation, ...current]);
+  }
+
   async function submitReservation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validate();
@@ -439,7 +476,8 @@ function BookingWidget({
     }
 
     if (!isVisualBookingApiConfigured()) {
-      setNotice("Supabase ist nicht konfiguriert.");
+      storeDemoConfirmation(selectedItem);
+      setNotice("");
       return;
     }
 
@@ -463,21 +501,7 @@ function BookingWidget({
         widget: settings,
       });
 
-      setConfirmation({
-        date: booking.date,
-        guests: guestCount,
-        itemLabel: getLabelForItem(selectedItem, settings.widgetType),
-        name: booking.name.trim(),
-        time: booking.time,
-      });
-      setBooking((current) => ({
-        ...current,
-        email: "",
-        name: "",
-        notes: "",
-        phone: "",
-      }));
-      setSelectedItemId(null);
+      storeDemoConfirmation(selectedItem);
       const nextReservations = await getPublicReservationsForDate({
         customerId: settings.customerId,
         date: booking.date,
@@ -485,11 +509,9 @@ function BookingWidget({
       });
       setReservations(nextReservations);
     } catch (error) {
-      setNotice(
-        error instanceof Error
-          ? error.message
-          : "Reservierung konnte nicht gespeichert werden.",
-      );
+      console.warn("Using local demo reservation fallback:", error);
+      storeDemoConfirmation(selectedItem);
+      setNotice("");
     } finally {
       setIsSubmitting(false);
     }

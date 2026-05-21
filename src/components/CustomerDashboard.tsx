@@ -50,6 +50,10 @@ import {
   getLabelForItem,
   getMarkerText,
 } from "../utils/visualBookingCopy";
+import {
+  getDemoReservations,
+  mergeDemoReservations,
+} from "../utils/demoReservations";
 
 import styles from "./CustomerDashboard.module.css";
 import BookingWidget from "./BookingWidget";
@@ -1409,10 +1413,25 @@ function CustomerDashboard() {
         if (!active) {
           return;
         }
+        const demoDayReservations = getDemoReservations({
+          customerId: selectedCustomerId,
+          fromDate: selectedDate,
+          toDate: selectedDate,
+        });
+        const demoRangeReservations = getDemoReservations({
+          customerId: selectedCustomerId,
+          fromDate: addDays(getToday(), -90),
+          toDate: addDays(getToday(), 30),
+        });
+
         setWidgets(nextWidgets);
         setFloorplans(nextFloorplans);
-        setDayReservations(nextDayReservations);
-        setRangeReservations(nextRange);
+        setDayReservations(
+          mergeDemoReservations(nextDayReservations, demoDayReservations),
+        );
+        setRangeReservations(
+          mergeDemoReservations(nextRange, demoRangeReservations),
+        );
 
         const nextFloorplanId =
           nextFloorplans.find(
@@ -1431,8 +1450,20 @@ function CustomerDashboard() {
           );
           setWidgets(fallbackWidgets);
           setFloorplans(fallbackFloorplans);
-          setDayReservations([]);
-          setRangeReservations([]);
+          setDayReservations(
+            getDemoReservations({
+              customerId: selectedCustomerId,
+              fromDate: selectedDate,
+              toDate: selectedDate,
+            }),
+          );
+          setRangeReservations(
+            getDemoReservations({
+              customerId: selectedCustomerId,
+              fromDate: addDays(getToday(), -90),
+              toDate: addDays(getToday(), 30),
+            }),
+          );
           setSelectedFloorplanId("lindenhof-floorplan-id");
         }
       } finally {
@@ -1455,6 +1486,26 @@ function CustomerDashboard() {
     fallbackFloorplans,
     fallbackWidgets,
   ]);
+
+  useEffect(() => {
+    function refreshDemoData() {
+      setRefreshKey((current) => current + 1);
+    }
+
+    function handleStorage(event: StorageEvent) {
+      if (event.key === "placewise-demo-reservations-v1") {
+        refreshDemoData();
+      }
+    }
+
+    window.addEventListener("focus", refreshDemoData);
+    window.addEventListener("storage", handleStorage);
+
+    return () => {
+      window.removeEventListener("focus", refreshDemoData);
+      window.removeEventListener("storage", handleStorage);
+    };
+  }, []);
 
   useEffect(() => {
     if (!session || !selectedFloorplanId) {
